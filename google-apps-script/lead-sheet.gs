@@ -34,7 +34,8 @@ var COLUMNS = [
   'utm_creative',
   'utm_keyword',
   'utm_device',
-  'utm_placement'
+  'utm_placement',
+  'looking_for'
 ]
 
 /**

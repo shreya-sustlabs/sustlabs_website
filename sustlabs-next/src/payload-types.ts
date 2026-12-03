@@ -701,6 +701,10 @@ export interface Lead {
   source: 'smartdb' | 'fms' | 'solution' | 'support' | 'other';
   propertyType?: ('Residential' | 'Commercial' | 'Industrial' | 'Others') | null;
   /**
+   * What the visitor said they are looking for.
+   */
+  lookingFor?: string | null;
+  /**
    * Anything the visitor typed in the message box.
    */
   comment?: string | null;
@@ -1071,6 +1075,7 @@ export interface LeadsSelect<T extends boolean = true> {
   phone?: T;
   source?: T;
   propertyType?: T;
+  lookingFor?: T;
   comment?: T;
   forwardStatus?: T;
   forwardedAt?: T;

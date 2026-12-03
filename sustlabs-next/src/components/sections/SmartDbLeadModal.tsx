@@ -13,6 +13,7 @@ type SmartDbLeadModalProps = {
 const initialFormState = {
   comment: '',
   email: '',
+  lookingFor: '',
   name: '',
   phone: '',
   propertyType: '',
@@ -156,26 +157,40 @@ function SmartDbLeadModalComponent({ source, onClose }: SmartDbLeadModalProps) {
             </label>
 
             {propertyTypes ? (
-              <label className="smart-db-lead-form__wide">
-                <span>Property Type *</span>
-                <select
-                  data-empty={!formState.propertyType}
-                  id="propertyType"
-                  name="propertyType"
-                  required
-                  value={formState.propertyType}
-                  onChange={(event) =>
-                    setFormState((current) => ({ ...current, propertyType: event.target.value }))
-                  }
-                >
-                  <option value="">Select property type *</option>
-                  {propertyTypes.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <>
+                <label className="smart-db-lead-form__wide">
+                  <span>Property Type *</span>
+                  <select
+                    data-empty={!formState.propertyType}
+                    id="propertyType"
+                    name="propertyType"
+                    required
+                    value={formState.propertyType}
+                    onChange={(event) =>
+                      setFormState((current) => ({ ...current, propertyType: event.target.value }))
+                    }
+                  >
+                    <option value="">Select property type *</option>
+                    {propertyTypes.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="smart-db-lead-form__wide">
+                  <span>What are you looking for?</span>
+                  <input
+                    id="lookingFor"
+                    name="lookingFor"
+                    placeholder="What are you looking for?"
+                    value={formState.lookingFor}
+                    onChange={(event) =>
+                      setFormState((current) => ({ ...current, lookingFor: event.target.value }))
+                    }
+                  />
+                </label>
+              </>
             ) : (
               <label className="smart-db-lead-form__wide">
                 <span>Comment</span>

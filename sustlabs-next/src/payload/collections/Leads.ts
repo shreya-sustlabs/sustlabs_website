@@ -73,6 +73,12 @@ export const Leads: CollectionConfig = {
       ],
     },
     {
+      name: 'lookingFor',
+      type: 'text',
+      label: 'Looking for',
+      admin: { description: 'What the visitor said they are looking for.' },
+    },
+    {
       name: 'comment',
       type: 'textarea',
       admin: { rows: 4, description: "Anything the visitor typed in the message box." },

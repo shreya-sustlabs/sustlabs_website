@@ -22,6 +22,8 @@ export type LeadInput = {
   email: string
   /** Anti-spam trap. Real people leave it empty. */
   honeypot?: string
+  /** Free-text answer to "What are you looking for?". */
+  lookingFor?: string
   name?: string
   phone?: string
   propertyType?: string
@@ -78,6 +80,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
       comment: input.comment?.trim() || undefined,
       email,
       forwardStatus: 'pending',
+      lookingFor: input.lookingFor?.trim() || undefined,
       name: input.name?.trim() || undefined,
       pagePath: requestHeaders.get('referer') ?? undefined,
       phone: input.phone?.trim() || undefined,
@@ -108,6 +111,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
         // from the Solutions page arrived with its message missing.
         comment: input.comment ?? '',
         email,
+        looking_for: input.lookingFor ?? '',
         name: input.name ?? '',
         phone: input.phone ?? '',
         property_type: input.propertyType ?? '',
