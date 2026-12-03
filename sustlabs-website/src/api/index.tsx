@@ -1,6 +1,7 @@
 export type SmartDbLeadPayload = {
   comment: string
   email: string
+  lookingFor?: string
   name: string
   phone: string
   propertyType?: string
@@ -25,6 +26,7 @@ export async function submitSmartDbLead(payload: SmartDbLeadPayload) {
       comment: payload.comment ?? '',
       name: payload.name,
       email: payload.email,
+      looking_for: payload.lookingFor ?? '',
       phone: payload.phone,
       property_type: payload.propertyType ?? '',
       source: payload.source,
