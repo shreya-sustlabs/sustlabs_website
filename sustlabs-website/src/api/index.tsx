@@ -16,7 +16,7 @@ export type SmartDbLeadPayload = {
   utmSource?: string
 }
 
-const GOOGLE_SHEETS_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx8ZRNo9fRi4VX2FpPwwbk5DNJTDQ7sdH8MzSJYeE___bmyI3ly66App308aLeuHX0/exec'
+const GOOGLE_SHEETS_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyHsBhUFHNmw7sQq_68BBsUcwkrJew1a1w8Rk7km0jtNBSYgVzslgd0fKjTx8GTN6L/exec'
 
 export async function submitSmartDbLead(payload: SmartDbLeadPayload) {
   await fetch(GOOGLE_SHEETS_LEAD_ENDPOINT, {
